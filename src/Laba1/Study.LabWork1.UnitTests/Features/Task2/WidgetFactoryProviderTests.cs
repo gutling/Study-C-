@@ -1,6 +1,6 @@
-using Study.LabWork1.Features.Task2;
 using Study.LabWork1.Features.Task2.Factories;
 using Study.LabWork1.Features.Task2.Widgets;
+using Task2 = Study.LabWork1.Features.Task2;
 
 namespace Study.LabWork1.UnitTests.Features.Task2;
 
@@ -10,9 +10,8 @@ public sealed class WidgetFactoryProviderTests
     [Test]
     public void GetFactory_WithLightTheme_ShouldReturnLightFactory()
     {
-        var provider = new WidgetFactoryProvider();
-
-        var factory = provider.GetFactory(ThemeType.Light);
+        var provider = new Task2.WidgetFactoryProvider();
+        var factory = provider.GetFactory(Task2.ThemeType.Light);
 
         Assert.That(factory, Is.TypeOf<LightWidgetFactory>());
     }
@@ -20,9 +19,8 @@ public sealed class WidgetFactoryProviderTests
     [Test]
     public void GetFactory_WithDarkTheme_ShouldReturnDarkFactory()
     {
-        var provider = new WidgetFactoryProvider();
-
-        var factory = provider.GetFactory(ThemeType.Dark);
+        var provider = new Task2.WidgetFactoryProvider();
+        var factory = provider.GetFactory(Task2.ThemeType.Dark);
 
         Assert.That(factory, Is.TypeOf<DarkWidgetFactory>());
     }
@@ -30,8 +28,8 @@ public sealed class WidgetFactoryProviderTests
     [Test]
     public void LightFactory_ShouldCreateLightWidgets()
     {
-        var provider = new WidgetFactoryProvider();
-        var factory = provider.GetFactory(ThemeType.Light);
+        var provider = new Task2.WidgetFactoryProvider();
+        var factory = provider.GetFactory(Task2.ThemeType.Light);
 
         var button = factory.CreateButton();
         var textField = factory.CreateTextField();
@@ -43,8 +41,8 @@ public sealed class WidgetFactoryProviderTests
     [Test]
     public void DarkFactory_ShouldCreateDarkWidgets()
     {
-        var provider = new WidgetFactoryProvider();
-        var factory = provider.GetFactory(ThemeType.Dark);
+        var provider = new Task2.WidgetFactoryProvider();
+        var factory = provider.GetFactory(Task2.ThemeType.Dark);
 
         var button = factory.CreateButton();
         var textField = factory.CreateTextField();
@@ -56,9 +54,9 @@ public sealed class WidgetFactoryProviderTests
     [Test]
     public void ButtonRender_ShouldReturnButtonColorText()
     {
-        var provider = new WidgetFactoryProvider();
-        var lightFactory = provider.GetFactory(ThemeType.Light);
-        var darkFactory = provider.GetFactory(ThemeType.Dark);
+        var provider = new Task2.WidgetFactoryProvider();
+        var lightFactory = provider.GetFactory(Task2.ThemeType.Light);
+        var darkFactory = provider.GetFactory(Task2.ThemeType.Dark);
 
         var lightRender = lightFactory.CreateButton().Render();
         var darkRender = darkFactory.CreateButton().Render();
@@ -70,8 +68,8 @@ public sealed class WidgetFactoryProviderTests
     [Test]
     public void GetFactory_WithUnknownTheme_ShouldThrow()
     {
-        var provider = new WidgetFactoryProvider();
+        var provider = new Task2.WidgetFactoryProvider();
 
-        Assert.Throws<NotSupportedException>(() => provider.GetFactory((ThemeType)999));
+        Assert.Throws<NotSupportedException>(() => provider.GetFactory((Task2.ThemeType)999));
     }
 }
